@@ -29,6 +29,18 @@ The key will be persisted in the messages file as a "meaning":
 
 This utility will look up the keys in the supplied language file to provide the target translation.
 
+If a unit has no meaning note, its `trans-unit` ID is used as the key instead.
+For example, ng-bootstrap's `<trans-unit id="ngb.alert.close">` can be translated
+with the following language file entry:
+
+```yaml
+ngb:
+    alert:
+        close: Fermer
+```
+
+A meaning note takes precedence over the ID.
+
 ## Language Files
 
 The language files contain translations corresponding to the keys in the description.

@@ -94,5 +94,41 @@ describe('translate', function() {
         });
     });
 
-});
+    describe('with custom trans-unit IDs', function() {
+        const customLang = {
+            ngb: {
+                alert: { close: 'Fermer', existing: 'Existant', ignored: 'ID', invalid: 'Invalid' },
+                pagination: { page: 'Page' }
+            },
+            app: { meaning: 'Sens' }
+        };
 
+        beforeEach(() => {
+            const messageData = fs.readFileSync('./sample/messages-ngb.xlf', { encoding: 'utf-8' });
+            messages = cheerio.load(messageData, { xmlMode: true, decodeEntities: false });
+            units = messages('trans-unit');
+        });
+
+        it('translates IDs without meaning notes and gives meaning precedence', function() {
+            const stats = translate(messages, customLang);
+
+            expect(stats).toEqual({ count: 3, skip: 1 });
+            expect(target(0)).toBe('Fermer');
+            expect(target(1)).toBe('Page');
+            expect(units.eq(1).find('source').html()).toBe('Page <x id="INTERPOLATION" equiv-text="{{page}}"/>');
+            expect(target(2)).toBe('Déjà traduit');
+            expect(units.eq(3).find('target')).toHaveLength(0);
+            expect(target(4)).toBe('Sens');
+            expect(units.eq(5).find('target')).toHaveLength(0);
+            expect(units.eq(6).find('target')).toHaveLength(0);
+        });
+
+        it('overwrites existing targets only when forced', function() {
+            const stats = translate(messages, customLang, true);
+
+            expect(stats).toEqual({ count: 4, skip: 0 });
+            expect(target(2)).toBe('Existant');
+        });
+    });
+
+});

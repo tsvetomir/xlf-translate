@@ -25,7 +25,7 @@ function query(obj, id) {
 };
 
 /**
- * Fills in translations in XLIFF files based on 'meaning' metadata as a key.
+ * Fills in translations using 'meaning' metadata or the trans-unit ID as a key.
  *
  * @param doc an XLIFF document parsed with cheerio
  * @param lang a tree of keys and their corresponding translations
@@ -37,11 +37,10 @@ const translate = (doc, lang, force) => {
 
     units
         .map(unit => doc(unit))
-        .filter(unit => unit.find('note').length > 0)
         .map(unit => {
             return {
                 unit: unit,
-                id: doc(unit).find('note[from=meaning]').text()
+                id: unit.find('note[from=meaning]').text() || unit.attr('id')
             };
         })
         .filter(({ id }) => id && isKey(id))
@@ -84,4 +83,3 @@ const translate = (doc, lang, force) => {
 const isKey = val => !!val.match(/^[a-zA-Z0-9.\-_]*$/);
 
 module.exports = translate;
-

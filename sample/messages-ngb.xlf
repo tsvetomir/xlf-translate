@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2">
+  <file><body>
+    <trans-unit id="ngb.alert.close" datatype="html">
+      <source>Close</source>
+      <context-group purpose="location">
+        <context context-type="sourcefile">ng-bootstrap/alert.d.ts</context>
+      </context-group>
+    </trans-unit>
+    <trans-unit id="ngb.pagination.page">
+      <source>Page <x id="INTERPOLATION" equiv-text="{{page}}"/></source>
+      <target/>
+      <note from="description">Page label</note>
+    </trans-unit>
+    <trans-unit id="ngb.alert.existing">
+      <source>Existing</source>
+      <target>Déjà traduit</target>
+    </trans-unit>
+    <trans-unit id="ngb.alert.missing"><source>Missing</source></trans-unit>
+    <trans-unit id="ngb.alert.ignored">
+      <source>Meaning wins</source>
+      <note from="meaning">app.meaning</note>
+    </trans-unit>
+    <trans-unit id="ngb.alert.invalid">
+      <source>Invalid meaning</source>
+      <note from="meaning">not a key</note>
+    </trans-unit>
+    <trans-unit><source>No ID</source></trans-unit>
+  </body></file>
+</xliff>
