@@ -5,22 +5,24 @@ on:
   push:
     branches-ignore:
       - master
+      - develop
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     permissions:
       contents: read
 
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v6
+      - name: Check out branch
+        uses: actions/checkout@v7.0.1
 
-      - name: Use Node.js v24
-        uses: actions/setup-node@v6
+      - name: Use Node.js v26
+        uses: actions/setup-node@v7.1.0
         with:
-          node-version: 24.x
+          node-version: 26
+          cache: npm
 
       - name: Install modules
         run: npm ci --no-audit --ignore-scripts
